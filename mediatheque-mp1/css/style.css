@@ -1,0 +1,158 @@
+/* ============================================================================
+ *  css/style.css — FEUILLE DE STYLE DE LA MÉDIATHÈQUE IPNET
+ * ============================================================================
+ *  Style sobre, en noir et blanc.
+ *  Les classes utilisées ici (.entete, .stat, .bouton, .filtres, .dispo...)
+ *  correspondent aux attributs class="..." écrits dans les fichiers PHP.
+ * ========================================================================== */
+
+/* ---------- Réglages généraux ---------- */
+
+/* Le sélecteur universel * cible tous les éléments.
+   box-sizing: border-box -> la largeur (width) INCLUT le padding et la bordure,
+   ce qui rend les dimensions bien plus faciles à prévoir. */
+* { box-sizing: border-box; }
+
+/* Police à empattements (serif) pour le texte courant, texte noir sur fond blanc.
+   margin: 0 supprime la marge par défaut que le navigateur ajoute autour du body. */
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 17px;
+    line-height: 1.5;   /* interligne = 1,5 fois la taille du texte */
+    color: #000;
+    background: #fff;
+    margin: 0;
+}
+
+/* Police sans empattements (sans-serif) pour les titres, les menus, les
+   en-têtes de tableau et les boutons : crée un contraste avec le texte courant.
+   La virgule permet d'appliquer la même règle à plusieurs sélecteurs. */
+h1, h2, h3, nav a, th, .bouton {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- En-tête du site (includes/header.php) ---------- */
+
+.entete {
+    border-bottom: 2px solid #000;  /* trait noir sous l'en-tête */
+    padding: 16px 24px;             /* 16px en haut/bas, 24px à gauche/droite */
+}
+
+/* Marges : 0 en haut, 0 à droite/gauche, 8px en bas. */
+.entete h1 { margin: 0 0 8px; font-size: 24px; }
+
+/* Liens du menu : noirs, gras, sans soulignement, espacés de 18px. */
+.entete nav a {
+    margin-right: 18px;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* :hover = au survol de la souris -> le lien se souligne. */
+.entete nav a:hover { text-decoration: underline; }
+
+/* ---------- Contenu principal ---------- */
+
+/* Largeur maximale de 960px, centrée horizontalement grâce à margin: 0 auto
+   (marges gauche/droite calculées automatiquement et égales). */
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Titre de page souligné d'un trait fin. */
+h2 { font-size: 22px; border-bottom: 1px solid #000; padding-bottom: 4px; }
+
+/* Tous les liens en noir (au lieu du bleu par défaut). */
+a { color: #000; }
+
+/* Texte des statistiques (nombre de livres, date du jour) en italique. */
+.stat { font-style: italic; }
+
+/* ---------- Bouton « Voir le catalogue » (index.php) ---------- */
+
+/* inline-block : le lien reste dans la ligne mais accepte padding et bordure
+   comme un bloc, ce qui lui donne l'aspect d'un bouton. */
+.bouton {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 2px solid #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Au survol, les couleurs s'inversent : fond noir, texte blanc. */
+.bouton:hover { background: #000; color: #fff; }
+
+/* ---------- Barre de filtres par catégorie (catalogue.php) ---------- */
+
+.filtres { margin: 12px 0; }
+
+/* Chaque filtre ressemble à une petite étiquette encadrée. */
+.filtres a {
+    display: inline-block;
+    padding: 4px 12px;
+    margin: 0 6px 6px 0;   /* espace à droite et en dessous (si retour à la ligne) */
+    border: 1px solid #000;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+}
+
+/* Filtre sélectionné (classe "actif" ajoutée en PHP) OU survolé : couleurs inversées. */
+.filtres a.actif, .filtres a:hover { background: #000; color: #fff; }
+
+/* ---------- Tableau du catalogue ---------- */
+
+/* border-collapse: collapse fusionne les bordures des cellules voisines
+   (une seule ligne au lieu de deux bordures accolées). */
+table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+
+/* th = cellule d'en-tête, td = cellule de données. */
+th, td { border: 1px solid #000; padding: 6px 10px; text-align: left; }
+
+th { background: #fff; }
+
+/* :nth-child(even) cible les lignes paires (2e, 4e, 6e...) : fond gris clair
+   pour créer des « bandes zébrées » qui facilitent la lecture. */
+tbody tr:nth-child(even) { background: #eee; }
+
+/* ---------- Disponibilité (afficherLivre() et detail.php) ---------- */
+
+.dispo { font-weight: bold; }                 /* Disponible   -> en gras  */
+.indispo { text-decoration: line-through; }   /* Indisponible -> barré    */
+
+/* ---------- Messages d'erreur (catégorie inconnue, id invalide...) ---------- */
+
+.erreur {
+    border: 2px solid #000;
+    padding: 10px 14px;
+    font-weight: bold;
+}
+
+/* ---------- Fiche détaillée d'un livre (detail.php) ---------- */
+
+/* dt = libellé (Auteur, Prix...) en gras ; dd = valeur, légèrement décalée à droite. */
+.fiche dt { font-family: Arial, Helvetica, sans-serif; font-weight: bold; margin-top: 10px; }
+.fiche dd { margin: 0 0 0 16px; }
+
+/* ---------- Pied de page (includes/footer.php) ---------- */
+
+.pied {
+    border-top: 2px solid #000;
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+}
+
+/* ---------- Adaptation aux petits écrans (responsive) ---------- */
+
+/* Media query : les règles ci-dessous ne s'appliquent que si la largeur de
+   l'écran est de 640px ou moins (téléphones). On réduit le texte et les
+   marges internes du tableau pour qu'il tienne mieux à l'écran. */
+@media (max-width: 640px) {
+    table { font-size: 14px; }
+    th, td { padding: 4px 6px; }
+}
